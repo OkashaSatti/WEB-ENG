@@ -76,3 +76,66 @@ The API will be tested using curl and the application will be checked using npm 
 - PowerShell
 - Git and GitHub
 - Chrome DevTools / curl
+
+---
+
+# AI Usage – Web Engineering Lab 10
+
+## Assistance Used
+
+ChatGPT was used for guidance and assistance during the implementation of authentication features.
+
+The assistance included:
+
+- Creating users and sessions tables using Drizzle ORM.
+- Generating and applying database migrations.
+- Hashing passwords securely using Node.js scrypt.
+- Verifying passwords using timing-safe comparison.
+- Creating the user registration page and Server Action.
+- Implementing login functionality.
+- Creating secure database-backed sessions.
+- Protecting the account page from unauthorized access.
+- Implementing logout and session deletion.
+- Configuring HTTP-only, Secure, and SameSite cookies.
+- Understanding the difference between sessions and JWT.
+- Testing JWT signatures and expiration.
+- Documenting OAuth, OpenID Connect, and passkeys.
+
+## Developer Review
+
+The implementation was reviewed and tested to understand:
+
+- Password hashing and salting.
+- Password verification.
+- User registration and login.
+- Database-backed session management.
+- Protected routes and redirects.
+- Cookie security settings.
+- Logout and session invalidation.
+- JWT payloads, signatures, and expiration.
+- OAuth, OIDC, and passkey concepts.
+
+## Testing Performed
+
+- Verified TypeScript using `npx tsc --noEmit`.
+- Tested user registration with a dummy account.
+- Tested login with correct credentials.
+- Tested account protection in a private browser window.
+- Tested logout functionality.
+- Inspected session cookies using Chrome DevTools.
+- Checked that JavaScript could not read the HttpOnly session cookie.
+- Ran the JWT test script and checked forged and expired tokens.
+
+## Tools Used
+
+- ChatGPT
+- Next.js 16
+- React 19
+- TypeScript
+- Node.js
+- Drizzle ORM
+- PGlite
+- Visual Studio Code
+- PowerShell
+- Git and GitHub
+- Chrome DevTools
