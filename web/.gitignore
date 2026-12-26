@@ -41,3 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 data/feedback.json
+# Lab 09 PGlite database files
+/data/lab09-db/
+/data/pgdata/
+/data/pglite-test/

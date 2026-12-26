@@ -1,8 +1,14 @@
-import { getSlots } from "@/lib/slots";
+
+import { db } from "@/db/client";
 import BookButton from "./BookButton";
 
 export default async function OfficeHours() {
-  const slots = await getSlots();
+  // Fetch all slots and their bookings in one relational query.
+  const slots = await db.query.slots.findMany({
+    with: {
+      bookings: true,
+    },
+  });
 
   return (
     <section>
@@ -16,6 +22,8 @@ export default async function OfficeHours() {
             <th>Start Time</th>
             <th>End Time</th>
             <th>Room</th>
+            <th>Capacity</th>
+            <th>Bookings</th>
             <th>Booking</th>
           </tr>
         </thead>
@@ -24,10 +32,16 @@ export default async function OfficeHours() {
           {slots.map((slot) => (
             <tr key={slot.id}>
               <td>{slot.day}</td>
-              <td>{slot.startTime}</td>
-              <td>{slot.endTime}</td>
+              <td>{slot.start}</td>
+              <td>{slot.end}</td>
               <td>{slot.room}</td>
-              <td><BookButton /></td>
+              <td>{slot.capacity}</td>
+              <td>
+                {slot.bookings.length} / {slot.capacity}
+              </td>
+              <td>
+                <BookButton />
+              </td>
             </tr>
           ))}
         </tbody>
