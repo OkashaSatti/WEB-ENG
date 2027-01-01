@@ -1,3 +1,4 @@
+
 import {
   pgTable,
   serial,
@@ -10,7 +11,7 @@ import {
 
 import { relations, sql } from "drizzle-orm";
 
-// Office-hour slots table
+// Office hour slots
 export const slots = pgTable(
   "slots",
   {
@@ -21,12 +22,21 @@ export const slots = pgTable(
     room: text("room").notNull(),
     capacity: integer("capacity").notNull(),
   },
-  (t) => [
-    check("capacity_positive", sql`${t.capacity} > 0`),
+  (table) => [
+    check("capacity_positive", sql`${table.capacity} > 0`),
   ]
 );
 
-// Bookings table
+// Users
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  role: text("role").notNull().default("student"),
+});
+
+// Bookings
 export const bookings = pgTable(
   "bookings",
   {
@@ -35,21 +45,40 @@ export const bookings = pgTable(
       .notNull()
       .references(() => slots.id),
     student: text("student").notNull(),
+    userId: integer("user_id").references(() => users.id),
   },
-  (t) => [
-    unique("one_booking_per_student").on(t.slotId, t.student),
+  (table) => [
+    unique("one_booking_per_student").on(
+      table.slotId,
+      table.student
+    ),
   ]
 );
 
-// Feedback table
+// Feedback
 export const feedback = pgTable("feedback", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   message: text("message").notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow(),
 });
 
-// Relationships
+// Sessions
+export const sessions = pgTable("sessions", {
+  id: text("id").primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, {
+      onDelete: "cascade",
+    }),
+  expiresAt: timestamp("expires_at", {
+    withTimezone: true,
+  }).notNull(),
+});
+
+// Relations
 export const slotsRelations = relations(slots, ({ many }) => ({
   bookings: many(bookings),
 }));
@@ -59,20 +88,20 @@ export const bookingsRelations = relations(bookings, ({ one }) => ({
     fields: [bookings.slotId],
     references: [slots.id],
   }),
+  user: one(users, {
+    fields: [bookings.userId],
+    references: [users.id],
+  }),
 }));
-// Users table for authentication
-export const users = pgTable("users", {
-  id: serial("id").primaryKey(),
-  name: text("name").notNull(),
-  email: text("email").notNull().unique(),
-  passwordHash: text("password_hash").notNull(),
-});
 
-// Sessions table for login sessions
-export const sessions = pgTable("sessions", {
-  id: text("id").primaryKey(),
-  userId: integer("user_id")
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-});
+export const usersRelations = relations(users, ({ many }) => ({
+  sessions: many(sessions),
+  bookings: many(bookings),
+}));
+
+export const sessionsRelations = relations(sessions, ({ one }) => ({
+  user: one(users, {
+    fields: [sessions.userId],
+    references: [users.id],
+  }),
+}));

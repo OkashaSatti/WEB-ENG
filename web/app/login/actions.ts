@@ -1,3 +1,4 @@
+
 "use server";
 
 import { redirect } from "next/navigation";
@@ -9,18 +10,18 @@ import { verifyPassword } from "@/lib/password";
 import { createSession } from "@/lib/session";
 
 export async function login(formData: FormData) {
-  const email = String(formData.get("email") ?? "")
+  const email = String(formData.get("email"))
     .trim()
     .toLowerCase();
 
-  const password = String(formData.get("password") ?? "");
+  const password = String(formData.get("password"));
 
   const [user] = await db
     .select()
     .from(users)
     .where(eq(users.email, email));
 
-  if (!user || !verifyPassword(password, user.passwordHash)) {
+  if (!user || !(await verifyPassword(password, user.passwordHash))) {
     redirect("/login?error=1");
   }
 

@@ -139,3 +139,57 @@ The implementation was reviewed and tested to understand:
 - PowerShell
 - Git and GitHub
 - Chrome DevTools
+
+---
+
+# AI Usage - Web Engineering Lab 11
+
+## Assistance Used
+
+ChatGPT was used for guidance during the implementation of security features.
+
+The assistance included:
+
+- Adding user roles and booking ownership.
+- Implementing IDOR protection.
+- Creating role-based access control.
+- Protecting instructor-only routes and actions.
+- Understanding Cross-Site Scripting (XSS).
+- Using safe React rendering for feedback.
+- Configuring a Trusted Types Report-Only security header.
+- Creating a LivePreview component.
+- Replacing unsafe innerHTML with textContent.
+- Preparing security documentation.
+
+## Developer Review
+
+The implementation was reviewed to understand:
+
+- Database ownership and foreign keys.
+- Authentication and authorization.
+- Student and instructor permissions.
+- IDOR vulnerabilities.
+- XSS prevention.
+- Content Security Policy.
+- Trusted Types and safe DOM manipulation.
+
+## Testing Performed
+
+- Tested student access to their own booking.
+- Tested access to another student's booking.
+- Tested student restrictions on the instructor dashboard.
+- Tested instructor dashboard access.
+- Reviewed the Trusted Types configuration.
+
+## Tools Used
+
+- ChatGPT
+- Next.js 16
+- React 19
+- TypeScript
+- Drizzle ORM
+- PGlite
+- Visual Studio Code
+- PowerShell
+- Git and GitHub
+- Chrome DevTools
