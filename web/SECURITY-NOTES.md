@@ -37,3 +37,18 @@
 ## Conclusion
 Lab 11 introduced database ownership checks, role-based access control,
 XSS prevention, and Trusted Types security concepts.
+
+# Lab 12 - Security Notes
+## SQL Injection and Server-Side Request Forgery
+
+### (a) Why did a single quote break the unsafe search but not the safe one?
+In the unsafe query, the quote ended the SQL string early and caused a SQL error. In the safe query, user input is treated only as text, so it cannot change the SQL command.
+
+### (b) Why is removing quotes a poor fix?
+Removing quotes is not a reliable solution because attackers can use other characters and techniques. Parameterised queries are safer because they separate SQL commands from user input.
+
+### (c) What can the server reach that the attacker's browser cannot?
+The server may access internal services, private network resources, localhost addresses and administrative systems that are not directly accessible from the attacker's browser.
+
+### (d) Why use redirect: "manual" and an exact hostname match?
+Manual redirects prevent an allowed website from redirecting the server to an internal or malicious address. Exact hostname matching ensures that only approved domains are accepted.

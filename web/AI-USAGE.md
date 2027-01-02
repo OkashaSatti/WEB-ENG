@@ -193,3 +193,60 @@ The implementation was reviewed to understand:
 - PowerShell
 - Git and GitHub
 - Chrome DevTools
+
+---
+
+# AI Usage - Web Engineering Lab 12
+
+## Assistance Used
+
+ChatGPT was used for guidance and assistance during SQL Injection and Server-Side Request Forgery (SSRF) implementation.
+
+The assistance included:
+
+- Understanding SQL injection vulnerabilities.
+- Understanding how unsafe SQL string construction can expose database information.
+- Implementing parameterised queries using Drizzle ORM and ilike().
+- Creating a room search page.
+- Understanding Server-Side Request Forgery (SSRF).
+- Creating an internal service for demonstrating SSRF.
+- Implementing an HTTPS-only URL allowlist.
+- Using exact hostname validation.
+- Disabling automatic redirects.
+- Adding a 3-second request timeout.
+- Preparing SECURITY-NOTES.md.
+
+## Developer Review
+
+The implementation was reviewed to understand:
+
+- Trust boundaries and untrusted user input.
+- SQL injection and parameterised queries.
+- Database security.
+- SSRF vulnerabilities.
+- Internal service access.
+- URL validation and hostname allowlisting.
+- Redirect handling and request timeouts.
+
+## Testing Performed
+
+- Verified the room search implementation.
+- Demonstrated SSRF using the local internal service.
+- Verified that https://example.com was allowed.
+- Verified that the localhost internal service was blocked.
+- Reviewed the TypeScript implementation.
+
+## Tools Used
+
+- ChatGPT
+- Next.js 16
+- React 19
+- TypeScript
+- Drizzle ORM
+- PGlite
+- Node.js
+- Visual Studio Code
+- PowerShell
+- Git and GitHub
+- Chrome
+
